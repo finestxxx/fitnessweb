@@ -1,0 +1,637 @@
+/* style.css
+   Mobile-first responsive CSS for Forge Fitness homepage
+   Fonts: Montserrat (headings) + Playfair Display alt touch for accents
+   Colors and variables inspired by the provided image:
+   - soft light gray background
+   - deep black text
+   - orange accent for highlights
+*/
+
+:root{
+  --bg: #efefef;
+  --panel: #f6f6f6;
+  --text: #111;
+  --muted: #6b6b6b;
+  --accent: #e26122; /* orange accent */
+  --radius: 18px;
+  --container: 1100px;
+}
+
+*{box-sizing:border-box}
+html {
+  scroll-behavior: smooth;
+}
+html,body{height:100%;}
+body{
+  font-family: 'Montserrat', sans-serif;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  -webkit-text-size-adjust:100%;
+}
+
+/* Apply Nyala font to all paragraph elements */
+p {
+  font-family: 'Nyala', serif;
+}
+
+/* Container */
+.container{
+  width:90%;
+  max-width:var(--container);
+  margin:0 auto;
+}
+
+/* Header */
+.site-header{
+  background:var(--text); /* black */
+  padding:18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand .logo{
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:1.1rem;
+  color: var(--bg); /* white */
+}
+.brand .tag{
+  display:block;
+  font-size:0.7rem;
+  color:var(--bg); /* white */
+}
+
+/* Nav */
+.main-nav{position:relative;}
+.nav-toggle{
+  display:inline-block;
+  padding: 10px;
+  background-color: transparent;
+  border: 0;
+  cursor:pointer;
+  z-index: 1001; /* Ensure it's above other content */
+}
+
+/* Visually hide text meant only for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.hamburger-box {
+  width: 30px;
+  height: 24px;
+  display: inline-block;
+  position: relative;
+}
+
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+  width: 30px;
+  height: 3px;
+  background-color: var(--bg); /* white */
+  border-radius: 4px;
+  position: absolute;
+  transition: transform 0.2s ease-in-out;
+}
+
+.hamburger-inner { top: 50%; transform: translateY(-50%); }
+.hamburger-inner::before, .hamburger-inner::after { content: ''; display: block; }
+.hamburger-inner::before { top: -10px; }
+.hamburger-inner::after { bottom: -10px; }
+
+/* Animate to "X" when menu is open */
+.nav-toggle[aria-expanded="true"] .hamburger-inner {
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .hamburger-inner::before {
+  top: 0;
+  transform: rotate(0);
+}
+
+.nav-toggle[aria-expanded="true"] .hamburger-inner::after {
+  bottom: 0;
+  transform: rotate(90deg);
+}
+
+.nav-list{
+  display:none;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.nav-list.open{display:flex; gap:18px; align-items:center;}
+.nav-list li a{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:600;
+  display: inline-block; /* Needed for transform to work correctly */
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.nav-list.open {
+  display: flex; /* This is already set on .nav-list.open, but keeping for clarity */
+  flex-direction: column;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: var(--panel);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  z-index: 1000;
+  gap: 8px;
+  align-items: flex-start;
+}
+.nav-list li a:hover{
+  color: var(--accent);
+  background-color: rgba(0,0,0,0.1);
+  transform: scale(1.1); /* Zoom effect on hover */
+}
+
+/* HERO */
+.hero{
+  padding:28px 0 40px;
+  position:relative;
+  overflow:hidden; /* Changed from visible to hidden */
+  display: grid; /* Make hero a grid container */
+  place-items: center; /* Center content */
+}
+
+/* On mobile, hero-content is a grid cell, and hero-media is positioned absolutely within it */
+.hero-content {
+  grid-area: 1 / 1;
+  align-items:center;
+  position: relative; /* Needed for absolute positioning of the child media */
+  z-index: 1;
+}
+
+.hero-left {
+  z-index: 2; /* Ensure text is above the background image */
+}
+
+/* Left content */
+.hero-left .kicker{
+  font-size:0.75rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.hero-title{
+  font-size:2rem;
+  line-height:1.02;
+  margin:0 0 12px;
+  font-weight:900;
+  letter-spacing:0.02em;
+}
+.hero-title .accent{
+  color:var(--accent);
+  font-family: 'Playfair Display', serif;
+  display:inline-block;
+  margin-left:6px;
+}
+.hero-sub{
+  color:#333;
+  max-width:48ch;
+  margin-bottom:18px;
+}
+.hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;}
+.btn{
+  display:inline-block;
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:0.95rem;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.btn-primary{
+  background:var(--text);
+  color:white;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.btn-primary:hover{transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+.btn-ghost{
+  border:1px solid rgba(0,0,0,0.12);
+  background:transparent;
+  color:var(--text);
+}
+.btn-outline{
+  border:1px solid var(--text);
+  background:transparent;
+  color:var(--text);
+}
+.btn-outline:hover{background:var(--text); color:#fff}
+
+/* Hero meta small boxes */
+.hero-meta{
+  display:flex;
+  gap:12px;
+  margin-top:6px;
+}
+.meta-item{font-size:0.8rem; color:var(--muted);}
+.meta-item strong{display:block; font-size:1rem; color:var(--text)}
+
+/* Right image */
+.hero-media{
+  /* Mobile background styles */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Put it in the background */
+  opacity: 0.15; /* Make it less prominent */
+  /* Add a gradient mask to fade the bottom of the image */
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+.hero-media img{
+  width:100%;
+  height: 100%;
+  display:block;
+  object-fit:cover;
+  object-position: top; /* Focus on the top part of the image */
+}
+
+/* Sections general */
+/* The .hero-grid class is no longer used for mobile, so we can remove its mobile-first styles.
+   It will be defined inside the media query for desktop. */
+.section{
+  padding:44px 0;
+  background:transparent;
+}
+.section-head h2{
+  font-size:1.25rem;
+  margin:6px 0 6px;
+  letter-spacing:1px;
+  font-weight:800;
+  color: var(--accent); /* Use the accent color for all section headings */
+}
+/* Apply Montserrat font to all h2s inside sections for consistency */
+.section h2 {
+  font-family: 'Montserrat', sans-serif;
+}
+.section-head p{color:var(--muted); margin:0 0 18px;}
+
+/* About grid */
+.about-grid{
+  display:grid;
+  gap:14px;
+  grid-template-columns:1fr;
+}
+.about-card{
+  background:var(--panel);
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.03);
+}
+
+/* Programs grid */
+.program-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.program{
+  padding:16px;
+  background:white;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.03);
+}
+.program .icon{font-size:1.6rem; margin-bottom:8px}
+
+/* Custom colors for program cards */
+.program:nth-child(1) { background-color: #fdebd0; } /* Light Orange */
+.program:nth-child(2) { background-color: #eaf2f8; } /* Light Blue */
+.program:nth-child(3) { background-color: #e8f8f5; } /* Light Green */
+.program:nth-child(4) { background-color: #fdedf2; } /* Light Pink */
+.program:nth-child(5) { background-color: #fef9e7; } /* Light Yellow/Orange */
+
+/* Darken text on some light backgrounds for better contrast */
+.program h3 {
+  color: #333; /* Default dark color for all */
+}
+
+.program .icon{font-size:1.6rem; margin-bottom:8px}
+
+/* Schedule */
+.schedule-table{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:8px;
+  align-items:center;
+  background:var(--panel);
+  padding:12px;
+  border-radius:10px;
+}
+
+/* Pricing */
+.price-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.price-card{
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(5,5,5,0.04);
+}
+.price-card.featured{
+  border:2px solid rgba(226,97,34,0.12);
+  transform:translateY(-4px);
+}
+
+/* Custom background for pricing cards */
+.price-card {
+  background-color: #fdf2e9; /* Light Orange */
+}
+
+/* Trainers */
+.trainers-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.trainer-card{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  padding:12px;
+  text-align:center;
+}
+.trainer-photo {
+  width:100%;
+  aspect-ratio: 1 / 1; /* Create a square container */
+  border-radius:8px;
+  margin-bottom:8px;
+  overflow: hidden; /* Hide parts of image that don't fit */
+}
+.trainer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crop image to fit the square */
+}
+
+/* Testimonials & gallery */
+.test-grid{
+  display:grid;
+  gap:12px;
+}
+.gallery-grid{
+  display:grid;
+  gap:8px;
+  grid-template-columns:1fr;
+}
+.gallery-grid img{
+  width:100%;
+  border-radius:10px;
+  display:block;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+
+/* Blog */
+.blog-grid{
+  display:grid;
+  gap:10px;
+  grid-template-columns:1fr;
+  
+}
+
+.blog {
+  background-color: #f9f9f9; /* Light gray background */
+  padding: 40px 20px;
+  border-radius: 12px;
+}
+
+.blog-grid .post {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  border: 1px solid #eee;
+}
+
+.blog-grid .post:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+  border-color: #ddd;
+}
+
+.blog-grid .post h3 {
+  color: var(--accent);
+}
+
+/* FAQ details */
+details{
+  background:var(--panel);
+  padding:12px;
+  margin-bottom:10px;
+  border-radius:8px;
+}
+details summary{
+  cursor:pointer;
+  font-weight:700;
+}
+
+/* Contact */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+.contact-form label{display:block; margin-bottom:10px}
+.contact-form input, .contact-form textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+.contact {
+  background-color: var(--text); /* black */
+  color: var(--bg); /* soft light gray, almost white */
+}
+.contact h2, .contact p, .contact .contact-info, .contact .contact-info strong {
+  color: var(--bg);
+}
+.contact .section-head h2 {
+  color: var(--accent); /* Keep the accent color for the heading */
+}
+.contact .socials a { color: var(--bg); }
+.contact .socials a:hover { color: var(--accent); }
+
+/* Social Icons */
+.socials {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+.socials a {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.socials a:hover { color: var(--accent); }
+
+/* Footer */
+.site-footer{
+  background:#fff;
+  padding:18px 0;
+  border-top:1px solid #eee;
+}
+.footer-grid{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.footer-nav{list-style:none; display:flex; gap:12px; padding:0; margin:0}
+.footer-nav a{color:var(--muted); text-decoration:none}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+}
+
+/* Fade-in animation on scroll */
+.section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Utilities */
+.muted{color:var(--muted)}
+
+/* Scroll hint */
+.scroll-hint{
+  text-align:center;
+  margin-top:10px;
+  font-size:0.85rem;
+  color:var(--muted);
+}
+
+/* ----------------------
+   Desktop & larger screens
+   ---------------------- */
+@media(min-width:760px){
+  .site-header {
+    /* Revert mobile sticky styles for desktop */
+    position: fixed;
+    background: transparent;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: background-color 0.3s ease;
+  }
+  .site-header .brand .logo { color: var(--text); }
+  .site-header .brand .tag { color: var(--muted); }
+  .site-header .nav-list li a { color: var(--muted); }
+  .site-header .nav-list li a:hover {
+    color: var(--text);
+    background-color: rgba(0,0,0,0.05);
+  }
+  .hero { padding-top: 100px; /* Add padding to hero to offset fixed header */ }
+
+  .site-header.scrolled {
+    background: var(--text); /* black */
+  }
+  .site-header.scrolled .brand .logo,
+  .site-header.scrolled .brand .tag,
+  .site-header.scrolled .nav-list li a {
+    color: var(--bg); /* white */
+  }
+  .site-header.scrolled .nav-list li a:hover {
+    color: var(--accent);
+    background-color: rgba(255,255,255,0.05);
+  }
+  .nav-toggle{display:none}
+  .nav-list{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    /* Reset mobile dropdown styles */
+    position: static;
+    flex-direction: row;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  /* Revert hero to a simple section and use a new grid for content */
+  .hero { display: block; overflow: visible; padding: 28px 0 40px; }
+  .hero-content { display: grid; grid-template-columns:1fr 560px; align-items:center; gap:28px; }
+  .hero-media {
+    /* Reset mobile styles for desktop view */
+    position: static;
+    height: auto;
+    z-index: 1; /* Bring it back to the foreground */
+    opacity: 1; /* Full opacity */
+    /* Remove the mask for desktop view */
+    -webkit-mask-image: radial-gradient(circle, black 70%, transparent 100%);
+    mask-image: radial-gradient(circle, black 70%, transparent 100%);
+  }
+  .hero-media img { object-fit: contain; max-width: 520px; border-radius:18px; box-shadow: 0 20px 45px rgba(10,10,10,0.08); }
+
+  .hero-title{ font-size:3.6rem; }
+  .hero-sub{ font-size:1.05rem; }
+
+  .program-grid{ grid-template-columns: repeat(3, 1fr); }
+  .about-grid{ grid-template-columns: repeat(3, 1fr); }
+  .price-grid{ grid-template-columns: repeat(3, 1fr); }
+  .trainers-grid{ grid-template-columns: repeat(3, 1fr); }
+  .test-grid{ grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid{ grid-template-columns: repeat(4, 1fr); gap:12px; }
+  .gallery-grid img {
+    height: 250px; /* Set a fixed height */
+    object-fit: cover; /* Crop image to fit without distortion */
+    object-position: center; /* Center the image within its frame */
+  }
+  .blog-grid{ grid-template-columns: repeat(2, 1fr); }
+  .contact-grid{ grid-template-columns: 1fr 420px; }
+}
+
+/* Large screens — hero becomes very dramatic */
+@media(min-width:1100px){
+  .hero{
+    padding-top:60px;
+  }
+  .hero-title{
+    font-size:4.4rem;
+    letter-spacing:0.08em;
+  }
+  .hero-media img{ max-width:680px; border-radius:24px; }
+}
